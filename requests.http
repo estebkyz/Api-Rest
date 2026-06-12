@@ -304,7 +304,4 @@ Content-Type: application/json
   ]
 }
 
-###
-
-### Eliminar una venta
 DELETE {{base}}/ventas/venta_001

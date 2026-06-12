@@ -3,7 +3,6 @@ const ProductoServicio = require("../models/productoServicio");
 const router = express.Router();
 
 
-// Crear un producto o servicio
 router.post("/productos-servicios", (req, res) => {
   const item = new ProductoServicio(req.body);
   item
@@ -13,7 +12,6 @@ router.post("/productos-servicios", (req, res) => {
 });
 
 
-// Obtener todos los productos y servicios
 router.get("/productos-servicios", (req, res) => {
   ProductoServicio.find()
     .then((data) => res.json(data))
@@ -21,7 +19,6 @@ router.get("/productos-servicios", (req, res) => {
 });
 
 
-// Obtener un producto o servicio por ID
 router.get("/productos-servicios/:id", (req, res) => {
   const { id } = req.params;
   ProductoServicio.findById(id)
@@ -33,7 +30,6 @@ router.get("/productos-servicios/:id", (req, res) => {
 });
 
 
-// Actualizar un producto o servicio
 router.put("/productos-servicios/:id", (req, res) => {
   const { id } = req.params;
   const { nombre, descripcion, precio, tipo } = req.body;
@@ -46,7 +42,6 @@ router.put("/productos-servicios/:id", (req, res) => {
 });
 
 
-// Eliminar un producto o servicio
 router.delete("/productos-servicios/:id", (req, res) => {
   const { id } = req.params;
   ProductoServicio.deleteOne({ _id: id })

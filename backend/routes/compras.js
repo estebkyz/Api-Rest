@@ -3,7 +3,6 @@ const Compra = require("../models/compra");
 const router = express.Router();
 
 
-// Crear una compra
 router.post("/compras", (req, res) => {
   const compra = new Compra(req.body);
   compra
@@ -13,7 +12,6 @@ router.post("/compras", (req, res) => {
 });
 
 
-// Obtener todas las compras
 router.get("/compras", (req, res) => {
   Compra.find()
     .then((data) => res.json(data))
@@ -21,7 +19,6 @@ router.get("/compras", (req, res) => {
 });
 
 
-// Obtener una compra por ID
 router.get("/compras/:id", (req, res) => {
   const { id } = req.params;
   Compra.findById(id)
@@ -33,7 +30,6 @@ router.get("/compras/:id", (req, res) => {
 });
 
 
-// Actualizar una compra
 router.put("/compras/:id", (req, res) => {
   const { id } = req.params;
   const { proveedor_id, fecha, total, productos_servicios } = req.body;
@@ -46,7 +42,6 @@ router.put("/compras/:id", (req, res) => {
 });
 
 
-// Eliminar una compra
 router.delete("/compras/:id", (req, res) => {
   const { id } = req.params;
   Compra.deleteOne({ _id: id })

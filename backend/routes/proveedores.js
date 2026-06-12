@@ -3,7 +3,6 @@ const Proveedor = require("../models/proveedor");
 const router = express.Router();
 
 
-// Crear un proveedor
 router.post("/proveedores", (req, res) => {
   const proveedor = new Proveedor(req.body);
   proveedor
@@ -13,15 +12,12 @@ router.post("/proveedores", (req, res) => {
 });
 
 
-// Obtener todos los proveedores
 router.get("/proveedores", (req, res) => {
   Proveedor.find()
     .then((data) => res.json(data))
     .catch((error) => res.status(500).json({ message: error.message }));
 });
 
-
-// Obtener un proveedor por ID
 router.get("/proveedores/:id", (req, res) => {
   const { id } = req.params;
   Proveedor.findById(id)
@@ -32,8 +28,6 @@ router.get("/proveedores/:id", (req, res) => {
     .catch((error) => res.status(500).json({ message: error.message }));
 });
 
-
-// Actualizar un proveedor
 router.put("/proveedores/:id", (req, res) => {
   const { id } = req.params;
   const { nombre, apellido, correo, telefono, direccion, compras } = req.body;
@@ -46,7 +40,6 @@ router.put("/proveedores/:id", (req, res) => {
 });
 
 
-// Eliminar un proveedor
 router.delete("/proveedores/:id", (req, res) => {
   const { id } = req.params;
   Proveedor.deleteOne({ _id: id })

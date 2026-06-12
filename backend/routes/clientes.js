@@ -3,7 +3,6 @@ const Cliente = require("../models/cliente");
 const router = express.Router();
 
 
-// Crear un cliente
 router.post("/clientes", (req, res) => {
   const cliente = new Cliente(req.body);
   cliente
@@ -13,7 +12,6 @@ router.post("/clientes", (req, res) => {
 });
 
 
-// Obtener todos los clientes
 router.get("/clientes", (req, res) => {
   Cliente.find()
     .then((data) => res.json(data))
@@ -21,7 +19,6 @@ router.get("/clientes", (req, res) => {
 });
 
 
-// Obtener un cliente por ID
 router.get("/clientes/:id", (req, res) => {
   const { id } = req.params;
   Cliente.findById(id)
@@ -33,7 +30,6 @@ router.get("/clientes/:id", (req, res) => {
 });
 
 
-// Actualizar un cliente
 router.put("/clientes/:id", (req, res) => {
   const { id } = req.params;
   const { nombre, apellido, correo, telefono, ventas } = req.body;
@@ -46,7 +42,6 @@ router.put("/clientes/:id", (req, res) => {
 });
 
 
-// Eliminar un cliente
 router.delete("/clientes/:id", (req, res) => {
   const { id } = req.params;
   Cliente.deleteOne({ _id: id })
