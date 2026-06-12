@@ -1,30 +1,310 @@
-###
-POST http://localhost:3000/api/users HTTP/1.1
+### =============================================
+### API REST - Sistema POS
+### =============================================
+
+@base = http://localhost:3000/api
+
+
+### ===== PROVEEDORES =====
+
+### Crear proveedor
+POST {{base}}/proveedores
 Content-Type: application/json
 
 {
-"name": "Nikola Tesla",
-"age": 80,
-"email": "nikolatesla@email.com"
+  "_id": "Proveedor_001",
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "correo": "juan.perez@example.com",
+  "telefono": "123456789",
+  "direccion": "Calle Falsa 123, Madrid",
+  "compras": [
+    {
+      "compra_id": "compra_001",
+      "fecha": "2024-08-01",
+      "total": 150.00,
+      "productos_servicios": [
+        {
+          "producto_servicio_id": "producto_001",
+          "nombre": "Entrenamiento Personalizado",
+          "precio": 100.00
+        },
+        {
+          "producto_servicio_id": "producto_002",
+          "nombre": "Suplemento Proteico",
+          "precio": 50.00
+        }
+      ]
+    }
+  ]
 }
 
 ###
 
-GET http://localhost:3000/api/users HTTP/1.1
+### Obtener todos los proveedores
+GET {{base}}/proveedores
 
 ###
-GET http://localhost:3000/api/users/6a1fa57ee4288fe609eb3b66 HTTP/1.1
+
+### Obtener un proveedor por ID
+GET {{base}}/proveedores/Proveedor_001
 
 ###
-DELETE http://localhost:3000/api/users/6a1fa57ee4288fe609eb3b66 HTTP/1.1
 
-
-###
-PUT http://localhost:3000/api/users/6a1fa57ee4288fe609eb3b66 HTTP/1.1
+### Actualizar un proveedor
+PUT {{base}}/proveedores/Proveedor_001
 Content-Type: application/json
 
 {
-    "name": "Carlos Acosta",
-    "age": 45,
-    "email": "carlosacosta@email.com"
+  "nombre": "Juan",
+  "apellido": "Pérez Actualizado",
+  "correo": "juan.nuevo@example.com",
+  "telefono": "999999999",
+  "direccion": "Nueva Dirección 456, Madrid",
+  "compras": []
 }
+
+###
+
+### Eliminar un proveedor
+DELETE {{base}}/proveedores/Proveedor_001
+
+
+### ===== CLIENTES =====
+
+### Crear cliente
+POST {{base}}/clientes
+Content-Type: application/json
+
+{
+  "_id": "clientes_001",
+  "nombre": "Ana",
+  "apellido": "García",
+  "correo": "ana.garcia@example.com",
+  "telefono": "987654321",
+  "ventas": [
+    {
+      "venta_id": "venta_001",
+      "fecha": "2024-08-02",
+      "total": 200.00,
+      "productos_servicios": [
+        {
+          "producto_servicio_id": "producto_003",
+          "nombre": "Clase de Yoga",
+          "precio": 150.00
+        },
+        {
+          "producto_servicio_id": "producto_004",
+          "nombre": "Manta de Yoga",
+          "precio": 50.00
+        }
+      ]
+    }
+  ]
+}
+
+###
+
+### Obtener todos los clientes
+GET {{base}}/clientes
+
+###
+
+### Obtener un cliente por ID
+GET {{base}}/clientes/clientes_001
+
+###
+
+### Actualizar un cliente
+PUT {{base}}/clientes/clientes_001
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "apellido": "García Actualizada",
+  "correo": "ana.nuevo@example.com",
+  "telefono": "111111111",
+  "ventas": []
+}
+
+###
+
+### Eliminar un cliente
+DELETE {{base}}/clientes/clientes_001
+
+
+### ===== PRODUCTOS Y SERVICIOS =====
+
+### Crear producto (tipo: Producto)
+POST {{base}}/productos-servicios
+Content-Type: application/json
+
+{
+  "_id": "producto_002",
+  "nombre": "Suplemento Proteico",
+  "descripcion": "Proteína en polvo para apoyar la ganancia muscular.",
+  "precio": 50.00,
+  "tipo": "Producto"
+}
+
+###
+
+### Crear servicio (tipo: Servicio)
+POST {{base}}/productos-servicios
+Content-Type: application/json
+
+{
+  "_id": "producto_001",
+  "nombre": "Entrenamiento Personalizado",
+  "descripcion": "Sesión de entrenamiento personalizado con un entrenador certificado.",
+  "precio": 100.00,
+  "tipo": "Servicio"
+}
+
+###
+
+### Obtener todos los productos y servicios
+GET {{base}}/productos-servicios
+
+###
+
+### Obtener un producto/servicio por ID
+GET {{base}}/productos-servicios/producto_001
+
+###
+
+### Actualizar un producto/servicio
+PUT {{base}}/productos-servicios/producto_001
+Content-Type: application/json
+
+{
+  "nombre": "Entrenamiento Personalizado Premium",
+  "descripcion": "Sesión premium de entrenamiento con entrenador certificado y nutricionista.",
+  "precio": 150.00,
+  "tipo": "Servicio"
+}
+
+###
+
+### Eliminar un producto/servicio
+DELETE {{base}}/productos-servicios/producto_001
+
+
+### ===== COMPRAS =====
+
+### Crear una compra
+POST {{base}}/compras
+Content-Type: application/json
+
+{
+  "_id": "compra_001",
+  "proveedor_id": "Proveedor_001",
+  "fecha": "2024-08-01",
+  "total": 150.00,
+  "productos_servicios": [
+    {
+      "producto_servicio_id": "producto_001",
+      "nombre": "Entrenamiento Personalizado",
+      "precio": 100.00
+    },
+    {
+      "producto_servicio_id": "producto_002",
+      "nombre": "Suplemento Proteico",
+      "precio": 50.00
+    }
+  ]
+}
+
+###
+
+### Obtener todas las compras
+GET {{base}}/compras
+
+###
+
+### Obtener una compra por ID
+GET {{base}}/compras/compra_001
+
+###
+
+### Actualizar una compra
+PUT {{base}}/compras/compra_001
+Content-Type: application/json
+
+{
+  "proveedor_id": "Proveedor_001",
+  "fecha": "2024-08-15",
+  "total": 200.00,
+  "productos_servicios": [
+    {
+      "producto_servicio_id": "producto_001",
+      "nombre": "Entrenamiento Personalizado",
+      "precio": 200.00
+    }
+  ]
+}
+
+###
+
+### Eliminar una compra
+DELETE {{base}}/compras/compra_001
+
+
+### ===== VENTAS =====
+
+### Crear una venta
+POST {{base}}/ventas
+Content-Type: application/json
+
+{
+  "_id": "venta_001",
+  "cliente_id": "clientes_001",
+  "fecha": "2024-08-02",
+  "total": 200.00,
+  "productos_servicios": [
+    {
+      "producto_servicio_id": "producto_003",
+      "nombre": "Clase de Yoga",
+      "precio": 150.00
+    },
+    {
+      "producto_servicio_id": "producto_004",
+      "nombre": "Manta de Yoga",
+      "precio": 50.00
+    }
+  ]
+}
+
+###
+
+### Obtener todas las ventas
+GET {{base}}/ventas
+
+###
+
+### Obtener una venta por ID
+GET {{base}}/ventas/venta_001
+
+###
+
+### Actualizar una venta
+PUT {{base}}/ventas/venta_001
+Content-Type: application/json
+
+{
+  "cliente_id": "clientes_001",
+  "fecha": "2024-08-20",
+  "total": 300.00,
+  "productos_servicios": [
+    {
+      "producto_servicio_id": "producto_003",
+      "nombre": "Clase de Yoga",
+      "precio": 300.00
+    }
+  ]
+}
+
+###
+
+### Eliminar una venta
+DELETE {{base}}/ventas/venta_001
